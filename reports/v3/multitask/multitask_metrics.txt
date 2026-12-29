@@ -1,0 +1,12 @@
+Checkpoint: /content/drive/MyDrive/Flood_LULC_TS/models/v3/multitask_unet_v3_best.pth  (jointly trained, v3)
+Full test set: 15,006 patches, 174 blocks
+mIoU multi-task 39.2 [37.6, 40.3] | v2 39.8 [38.2, 41.0] | delta -0.63 pp [-0.81, -0.45] p=0.000 (multi-task is WORSE)
+frac_vs_worldcover: regression_head        MAE 0.80 [0.76, 0.84] pp | bias +0.22 pp | R2 0.869
+frac_vs_worldcover: classmap_multitask     MAE 2.13 [1.98, 2.29] pp | bias +2.12 pp | R2 0.168
+frac_vs_worldcover: classmap_v2            MAE 1.60 [1.48, 1.74] pp | bias +1.59 pp | R2 0.448
+frac_vs_worldcover: constant_train_mean    MAE 2.45 [2.34, 2.59] pp | bias +1.66 pp | R2 -0.274
+frac_vs_ghsl: regression_head        MAE 1.02 [0.92, 1.14] pp | bias +0.90 pp | R2 -2.067
+frac_vs_ghsl: classmap_multitask     MAE 2.81 [2.57, 3.08] pp | bias +2.81 pp | R2 -11.716
+frac_vs_ghsl: classmap_v2            MAE 2.28 [2.06, 2.53] pp | bias +2.28 pp | R2 -9.280
+frac_vs_ghsl: constant_train_mean    MAE 2.52 [2.47, 2.57] pp | bias +2.35 pp | R2 -3.383
+frac_vs_ghsl: worldcover_2021        MAE 0.78 [0.67, 0.90] pp | bias +0.69 pp | R2 -1.641

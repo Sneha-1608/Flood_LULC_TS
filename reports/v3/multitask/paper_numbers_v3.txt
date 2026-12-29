@@ -1,0 +1,9 @@
+MULTI-TASK (v3, jointly trained, warm start from v2) - full test set 15,006 patches, 174 blocks
+  mIoU 39.2 [37.6, 40.3] vs v2 39.8 [38.2, 41.0]; paired -0.63 pp [-0.81, -0.45], p=0.000
+  built-up fraction vs WorldCover (target): head MAE 0.80 [0.76, 0.84] pp, bias +0.22 | v2 class map MAE 1.60 [1.48, 1.74] pp, bias +1.59
+     paired regression_head - classmap_v2: -0.80 pp [-0.93, -0.69], p=0.000
+     paired regression_head - classmap_multitask: -1.33 pp [-1.47, -1.19], p=0.000
+  built-up fraction vs GHSL 2018 (independent): head MAE 1.02 [0.92, 1.14] pp, bias +0.90 | v2 class map MAE 2.28 [2.06, 2.53] pp, bias +2.28 | WorldCover itself MAE 0.78 pp
+     paired regression_head - classmap_v2: -1.26 pp [-1.42, -1.12], p=0.000
+     paired regression_head - classmap_multitask: -1.79 pp [-1.97, -1.63], p=0.000
+     paired regression_head - worldcover_2021: +0.24 pp [+0.19, +0.30], p=0.000

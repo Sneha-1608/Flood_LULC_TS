@@ -1,0 +1,5 @@
+Model,vs,metric,delta_pp,ci_low_pp,ci_high_pp,p_value
+"U-Net v2 (proposed, corrected)",U-Net v1 (original pipeline),miou,1.279965732541971,1.1255967524478148,1.442610723456959,0.0
+"U-Net v2 (proposed, corrected)",U-Net v1 (original pipeline),overall_accuracy,0.77225497301594,0.5883999140145038,0.9647131649422842,0.0
+"U-Net v2 (proposed, corrected)",U-Net v1 (original pipeline),mean_f1,1.4185028222944318,1.2515149683039228,1.609907225905561,0.0
+"U-Net v2 (proposed, corrected)",U-Net v1 (original pipeline),kappa,0.9482970225864862,0.7016767234774621,1.199662815621226,0.0

@@ -1,4 +1,4 @@
-# data and large outputs (published on Zenodo instead)
+# data and large outputs (not in git; available from the authors)
 data/raw/
 data/patches/
 data/preprocessed/
@@ -6,8 +6,8 @@ data/cache/
 data/images/
 data/masks/*.tif
 data/masks/*.npy
-models/
-predictions/
+/models/
+/predictions/
 mlruns/
 regions/*/data/
 urban_flood/cache/

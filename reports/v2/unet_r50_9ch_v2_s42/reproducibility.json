@@ -1,0 +1,93 @@
+{
+  "time": "2026-12-14 13:18:53",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "segmentation_models_pytorch": "0.4.0",
+  "albumentations": "2.0.8",
+  "rasterio": "1.5.2",
+  "sklearn": "1.6.1",
+  "mlflow": null,
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "git_commit": "916020d26c297518e2a5f419dda34877a1c8846c",
+  "run_name": "unet_r50_9ch_v2_s42",
+  "protocol_hash": "da4f3817ac91",
+  "best_epoch": 19,
+  "preprocessing": {
+    "boa_offset": 0.1,
+    "zero_invalid": true,
+    "nodata_to_ignore": true,
+    "channels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "version": "v2"
+  },
+  "config_file": "/content/drive/MyDrive/Flood_LULC_TS/configs/seg_unet_v2_unet_r50_9ch_v2_s42.yaml",
+  "region": "pune",
+  "region_config": {
+    "region": "pune",
+    "display_name": "Pune district, Maharashtra, India",
+    "layout": "legacy",
+    "aoi": {
+      "type": "geojson",
+      "value": "data/boundaries/pune_district.geojson"
+    },
+    "imagery": {
+      "year": 2025,
+      "n_dates": 6,
+      "max_cloud": 2.0
+    },
+    "split": {
+      "mode": "tiles"
+    },
+    "flood": {
+      "events": [
+        {
+          "date": "2024-07-25",
+          "name": "Pune flood, Khadakwasla release",
+          "reported_sites": [
+            "Ekta Nagar",
+            "Vitthal Nagar",
+            "Pulachi Wadi",
+            "Nimbaj Nagar",
+            "Deccan Gymkhana",
+            "Baner",
+            "Bavdhan",
+            "Shivne"
+          ]
+        }
+      ],
+      "rainfall_source": "imd",
+      "hsg": "C",
+      "centre_lonlat": [
+        73.8567,
+        18.5204
+      ],
+      "zoom_lonlat": [
+        73.74,
+        18.42,
+        74.02,
+        18.64
+      ]
+    }
+  },
+  "md5": {
+    "split_csv": "8a70274f0c0cf5c3e3c402abc9932e70",
+    "norm_csv": "06abf345ca795251d4bb639b674ad8c3",
+    "class_weights_json": "f724ec7f3c71d33e311222b6e9b0be0a",
+    "exclusion_csv": "88c84e2a51fcb806d4e99cc9e9a5bb9e",
+    "cache_selection": "c32c5f465b034f9037d395d97d254959"
+  }
+}

@@ -35,8 +35,9 @@ spatially-correlated map sampling, count-based SCS-CN runoff with intervals, Sob
     scripts/      reproduce_main_table.py
     tests/        pytest unit tests
     reports/      claims_table.md, v2/, v3/, v4/ result tables and figures
-    MODEL_CARD.md, CITATION.cff, .zenodo.json, Dockerfile
+    notebooks/ (LULC1-4, Urban_Growth_Flood_Risk), MODEL_CARD.md, CITATION.cff, LICENSE, Dockerfile
 
 ## Data and checkpoints
-Large files (patches, probabilities, checkpoints, count pools) are not in git; publish them with `.zenodo.json`
-(Zenodo -> New upload -> GitHub release or file upload) and put the DOI here: **DOI: pending**.
+The train/val/test split is in `data/splits/`. Sentinel-1/2 scenes are open data (Microsoft Planetary Computer) and are re-downloaded by the notebooks. Large derived files (patches, probability maps, checkpoints, count pools) are not in git and are available from the authors on request.
+
+Pre-audit versions of LULC1-3 and their results are kept in `legacy/` for transparency only.

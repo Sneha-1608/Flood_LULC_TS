@@ -1,0 +1,10 @@
+{
+  "mt": "/content/drive/MyDrive/Flood_LULC_TS/models/v3/multitask_unet_v3_best.pth",
+  "v2": "/content/drive/MyDrive/Flood_LULC_TS/models/v2/unet_r50_9ch_v2_s42_best.pth",
+  "n": 15006,
+  "chunk": 128,
+  "ghsl_tiles": [
+    "43QEA",
+    "43QEV"
+  ]
+}

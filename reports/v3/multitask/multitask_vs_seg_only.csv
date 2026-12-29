@@ -1,0 +1,8 @@
+class,IoU_seg_only_v2,IoU_multitask_v3,difference
+Water,0.7329,0.7445,0.0116
+Trees,0.1326,0.1122,-0.0204
+Shrubland,0.272,0.2637,-0.0083
+Grassland,0.3521,0.3581,0.006
+Cropland,0.7876,0.7735,-0.0141
+Built-up,0.3909,0.362,-0.029
+Bare/Sparse,0.1207,0.1305,0.0098
