@@ -1,0 +1,18 @@
+STUDY AREA  Pune district, Maharashtra, India: 15,644 km2
+LAND COVER  U-Net v2 test (unseen tiles): OA 77.9%, mIoU 39.8% [38.2, 41.0]
+BUILT-UP    1,309 km2 (2017) -> 2,599 km2 (2026), +143.3 km2/yr
+NOTE        built-up record is cumulative; the 2025 map alone gives 2,146 km2. The 2026 scenes cover 64% of the district (lower bound)
+LATEST YRS  U-Net 2026-2026, compared with the published map in 2025: F1 0.75, IoU 0.60, 79% of its built-up area
+HINDCAST A_published: 2020->2025 FoM 0.322 (random 0.028, nearest 0.292), AUC 0.937
+HINDCAST B_latest: 2023->2026 FoM 0.190 (random 0.015, nearest 0.142), AUC 0.930
+SCENARIO BAU: +1342.1 km2 to 2035, 137.1 km2 (10.2%) on flood-prone land
+SCENARIO FS: +1342.1 km2 to 2035, 0.0 km2 (0.0%) on flood-prone land
+SCENARIO BAU_hi: +2742.5 km2 to 2035, 303.0 km2 (11.0%) on flood-prone land
+RUNOFF      evaluated on the 99 of 160 catchments fully mapped in 2026 (valid_frac >= 0.99 in catchment_runoff_by_scenario.csv; 56% of the district)
+            2035 vs 2026, 100-yr: BAU +1.9%, FS +1.9%, FS+low-impact +0.04% | 2-yr: BAU +5.0%, FS +5.0%, FS+low-impact +0.1%
+            note: 40 catchments have no valid 2026 pixels, so all-catchment runoff totals must not be used
+RAIN        IMD 0.25 deg gridded rainfall: 1-day maxima trend +0.9 mm/decade, p=0.625 (1981-2025)
+FLOOD 20 Aug 2025: S1 2025-08-30, 161.7 km2, 51% on high/very-high hazard (x3.8)
+FLOOD 8 Jul 2026: S1 2026-07-15, 46.8 km2, 63% on high/very-high hazard (x4.7)
+FLOOD 31 Jul 2026: S1 2026-08-08, 67.5 km2, 64% on high/very-high hazard (x4.7)
+EXPOSURE    built-up in observed flood extent 2024-2026: 2.14 km2 (2017) -> 7.01 km2 (2026) -> 2035 BAU 13.96 / FS 13.26
