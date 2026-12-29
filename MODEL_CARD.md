@@ -9,7 +9,7 @@ hydrologic parameters (SCS curve number, impervious %, Manning's n). **Not for**
 ## Model
 U-Net, ResNet-50 encoder (ImageNet initialisation), 9 inputs: B2, B3, B4, B8, B11, B12, NDVI, NDWI, NDBI (true reflectance,
 BOA offset removed). Classes: Water, Trees, Shrubland, Grassland, Cropland, Built-up, Bare/Sparse. Multi-task v3 adds a
-patch-level built-up-fraction head. Probabilities are temperature-scaled (T = 1.119 if CALJ else 'pending').
+patch-level built-up-fraction head. Probabilities are temperature-scaled (T = 1.12, fitted on the validation tile; this worsened calibration on the test tiles, see Evaluation).
 
 ## Training data
 Sentinel-2 L2A (Microsoft Planetary Computer), 8 MGRS tiles around Pune, 6 dates in 2025; labels ESA WorldCover 2021 (10 m).
