@@ -1,0 +1,29 @@
+region: pune
+class_names:
+- Water
+- Trees
+- Shrubland
+- Grassland
+- Cropland
+- Built-up
+- Bare/Sparse
+builtup_class: 5
+ignore_index: 255
+in_channels: 9
+num_classes: 7
+patch_size: 256
+encoder_name: resnet50
+encoder_weights: imagenet
+split_mode: tiles
+common_crs: EPSG:32643
+train_tiles:
+- 43QCA
+- 43QCB
+- 43QCV
+- 43QDA
+- 43QDB
+val_tiles:
+- 43QDV
+test_tiles:
+- 43QEA
+- 43QEV

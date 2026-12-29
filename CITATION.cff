@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it.
+title: Flood_LULC_TS - Sentinel-1/2 urban growth and flood exposure workflow
+version: 4.0.0
+license: MIT
+authors:
+  - name: Swati Shinde
+    affiliation: Pimpri Chinchwad College of Engineering, Pune, India
+  - name: Vinay Rangari
+    affiliation: Pimpri Chinchwad College of Engineering, Pune, India
+  - name: Sneha Attarde
+    affiliation: Pimpri Chinchwad College of Engineering, Pune, India
+  - name: Khushi Dudhalkar
+    affiliation: Pimpri Chinchwad College of Engineering, Pune, India
+  - name: Ananya Komarwar
+    affiliation: Pimpri Chinchwad College of Engineering, Pune, India
+  - name: Ritul Aloorkar
+    affiliation: Pimpri Chinchwad College of Engineering, Pune, India

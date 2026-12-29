@@ -1,0 +1,4 @@
+ranking,n_catchments,k,kendall_tau_median,kendall_tau_p5,topk_overlap_median,topk_overlap_p5
+current depth (P100),160,10,0.9767295597484277,0.9705974842767295,1.0,0.9
++15 pp scenario increase,160,10,0.8951609740003248,0.8801053507330614,0.8,0.7
+2021 -> 2025 change,160,10,0.5513581512967045,0.4973780419739729,0.8,0.7

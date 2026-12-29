@@ -1,0 +1,26 @@
+# data and large outputs (published on Zenodo instead)
+data/raw/
+data/patches/
+data/preprocessed/
+data/cache/
+data/images/
+data/masks/*.tif
+data/masks/*.npy
+models/
+predictions/
+mlruns/
+regions/*/data/
+urban_flood/cache/
+urban_flood/rasters/
+uncertainty/*/probs/
+uncertainty/*/units/
+uncertainty/*/pool_*/
+*.pth
+*.tif
+*.vrt
+*.npz
+# python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.pytest_cache/

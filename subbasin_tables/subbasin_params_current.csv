@@ -1,0 +1,4 @@
+subbasin_id,subbasin_name,area_km2,built_up_pct,vegetation_pct,water_pct,other_pct,impervious_pct,mean_runoff_coef,mean_CN,mean_Manning,mean_CN_pervious,hsg_assumed,mean_runoff_proxy_pct,full_area_km2,coverage_pct,valid_pixels,pct_Water,pct_Trees,pct_Shrubland,pct_Grassland,pct_Cropland,pct_Built-up,pct_Bare_Sparse
+Godavari Middle,Godavari Middle,1142.4867,3.1442,94.3801,1.0682,1.4074,3.1442,0.3473,79.5532,0.2211,78.851,C,1.8683,37506.4315,3.0461,11424867,1.0682,0.6989,24.5561,36.7864,32.3388,3.1442,1.4074
+Manjra,Manjra,1382.7254,3.1099,95.1459,1.0747,0.6696,3.1099,0.4087,84.712,0.1729,84.2391,C,1.5314,30350.0631,4.5559,13827254,1.0747,1.8214,1.0146,6.6413,85.6686,3.1099,0.6696
+Bhima Upper,Bhima Upper,39734.5333,5.957,88.8525,2.4642,2.7263,5.957,0.4011,82.9538,0.1897,81.7766,C,2.8893,46120.4628,86.1538,397345333,2.4642,4.2467,9.423,19.8739,55.3089,5.957,2.7263

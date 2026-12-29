@@ -1,0 +1,48 @@
+# configs/lulc_to_hydro_params.yaml        (Member 3 - Day 6)
+# LULC class  ->  hydrologic parameters for HEC-HMS sub-basin parameter tables.
+#
+# CN is given for all four NRCS hydrologic soil groups (A = sandy/high infiltration ... D = clay/low
+# infiltration), antecedent moisture II, values from NRCS TR-55 (Table 2-2) for the land use named in
+# 'cn_source'. The table uses `default_hsg` unless you pass another one (notebook: CFG["hsg"]).
+#
+# ASSUMPTION TO CONFIRM: default_hsg = C. The Deccan basalt terrain around Pune is dominated by clayey
+# soils that are commonly classed C-D, so group B would under-estimate runoff. Replace with a real soil
+# map (or your guide's choice) when available; the notebook prints a CN sensitivity table for A-D.
+#
+#   manning_n   : TR-55 overland-flow roughness (not soil dependent).
+#   runoff_coef : rational-method style coefficient (dimensionless 0-1), not soil dependent.
+#   impervious_fraction : share of the class counted as directly connected impervious area.
+#                         Built-up = 0.85, CONSISTENT with its CN row ("commercial/business, 85% impervious")
+#                         (audit M12: v1 used 1.0 together with the 85%-impervious CN).
+#   pervious    : true -> class takes part in the pervious-area CN (mean_CN_pervious). HEC-HMS applies the
+#                 CN to the PERVIOUS part only when an impervious % is entered separately.
+
+default_hsg: C
+
+classes:
+  0: {name: Water,       group: water,      cn_source: "open water",
+      CN: {A: 100, B: 100, C: 100, D: 100}, manning_n: 0.020, runoff_coef: 1.00, impervious_fraction: 0.0, pervious: false}
+  1: {name: Trees,       group: vegetation, cn_source: "woods, fair",
+      CN: {A: 36,  B: 60,  C: 73,  D: 79},  manning_n: 0.400, runoff_coef: 0.15, impervious_fraction: 0.0, pervious: true}
+  2: {name: Shrubland,   group: vegetation, cn_source: "brush-weed-grass mixture, fair",
+      CN: {A: 35,  B: 56,  C: 70,  D: 77},  manning_n: 0.300, runoff_coef: 0.25, impervious_fraction: 0.0, pervious: true}
+  3: {name: Grassland,   group: vegetation, cn_source: "pasture/range, fair",
+      CN: {A: 49,  B: 69,  C: 79,  D: 84},  manning_n: 0.240, runoff_coef: 0.30, impervious_fraction: 0.0, pervious: true}
+  4: {name: Cropland,    group: vegetation, cn_source: "row crops, straight row, good",
+      CN: {A: 67,  B: 78,  C: 85,  D: 89},  manning_n: 0.170, runoff_coef: 0.40, impervious_fraction: 0.0, pervious: true}
+  5: {name: Built-up,    group: built_up,   cn_source: "urban, commercial/business (85% impervious)",
+      CN: {A: 89,  B: 92,  C: 94,  D: 95},  manning_n: 0.015, runoff_coef: 0.85, impervious_fraction: 0.85, pervious: false}
+  6: {name: Bare/Sparse, group: other,      cn_source: "fallow, bare soil",
+      CN: {A: 77,  B: 86,  C: 91,  D: 94},  manning_n: 0.050, runoff_coef: 0.55, impervious_fraction: 0.0, pervious: true}
+
+# Column groups used in the sub-basin tables
+groups:
+  built_up:   [5]
+  vegetation: [1, 2, 3, 4]
+  water:      [0]
+  other:      [6]
+
+# Urbanisation scenario defaults
+scenario:
+  delta_builtup_pp: 15          # percentage points of sub-basin area converted to built-up (10-20 suggested)
+  convert_from: [4, 3, 2, 6]    # classes that urbanise: Cropland, Grassland, Shrubland, Bare (trees & water are kept)

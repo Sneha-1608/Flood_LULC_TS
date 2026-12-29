@@ -1,0 +1,19 @@
+region: example_city
+display_name: EDIT ME - e.g. Chennai District, Tamil Nadu, India
+aoi:
+  type: place
+  value: Chennai District, Tamil Nadu, India
+  buffer_m: 2000
+imagery:
+  year: 2025
+  n_dates: 4
+  max_cloud: 5.0
+  months: null
+split:
+  mode: auto
+flood:
+  events:
+  - date: '2023-12-04'
+    name: EDIT ME - documented flood event
+  rainfall_source: auto
+  hsg: D

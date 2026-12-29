@@ -1,0 +1,61 @@
+{
+  "overall_accuracy": 0.7671412048339844,
+  "miou": 0.37986839681797946,
+  "mean_f1": 0.5072925575482319,
+  "per_class": {
+    "Water": {
+      "iou": 0.7031594991450437,
+      "precision": 0.7437541669524659,
+      "recall": 0.9279690375514854,
+      "f1": 0.8257118602198062,
+      "support_pixels": 1460608
+    },
+    "Trees": {
+      "iou": 0.11692987729706075,
+      "precision": 0.4231020426385588,
+      "recall": 0.13910840692251236,
+      "f1": 0.20937729337141164,
+      "support_pixels": 4223900
+    },
+    "Shrubland": {
+      "iou": 0.2210931128033121,
+      "precision": 0.3215746118793625,
+      "recall": 0.41437328191582423,
+      "f1": 0.36212326559723174,
+      "support_pixels": 3869499
+    },
+    "Grassland": {
+      "iou": 0.34088279644045627,
+      "precision": 0.524562844046519,
+      "recall": 0.4932887278817098,
+      "f1": 0.5084453277279312,
+      "support_pixels": 12515660
+    },
+    "Cropland": {
+      "iou": 0.777063464033216,
+      "precision": 0.884384698717269,
+      "recall": 0.8649273068372747,
+      "f1": 0.8745477916355289,
+      "support_pixels": 73761889
+    },
+    "Built-up": {
+      "iou": 0.3686217964395603,
+      "precision": 0.3936782058807645,
+      "recall": 0.8527607328426214,
+      "f1": 0.5386759109032485,
+      "support_pixels": 1829315
+    },
+    "Bare/Sparse": {
+      "iou": 0.13132823156720738,
+      "precision": 0.1494767314693341,
+      "recall": 0.5196142609025561,
+      "f1": 0.23216645338246514,
+      "support_pixels": 643129
+    }
+  },
+  "split": "test",
+  "n_patches": 1500,
+  "checkpoint": "/content/drive/MyDrive/Flood_LULC_TS/models/seg_unet_best.pth",
+  "checkpoint_epoch": 19,
+  "tta": false
+}

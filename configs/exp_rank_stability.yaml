@@ -1,0 +1,22 @@
+hydro_params: configs/lulc_to_hydro_params.yaml
+pixel_area_m2: 900.0
+out_dir: uncertainty/v4
+layers:
+- subbasins
+- catchments
+storms_csv: urban_flood/tables/design_storms.csv
+fixed_storms_mm:
+  2: 63
+  10: 118
+  25: 144
+  50: 163
+  100: 182
+hsg: C
+amc: II
+ia_ratio: 0.2
+seed: 2030
+pool_tag: L500
+k: 10
+min_coverage_pct: 80.0
+delta_builtup_pp: 15.0
+return_period: 100

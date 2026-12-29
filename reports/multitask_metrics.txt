@@ -1,0 +1,15 @@
+Checkpoint: /content/drive/MyDrive/Flood_LULC_TS/models/multi_task_unet_best.pth
+
+=== VAL  (checkpoint epoch 2) ===
+Segmentation : mIoU 0.4192 | overall acc 0.6977 | mean F1 0.5660
+Per-class IoU: Water 0.620, Trees 0.264, Shrubland 0.275, Grassland 0.527, Cropland 0.671, Built-up 0.438, Bare/Sparse 0.140
+Regression   : MAE 1.17 pp | RMSE 1.65 pp | R2 0.750 | n=1,500 patches
+  context     : mean target 2.68% -> relative MAE 44% of the mean
+  baselines   : best constant MAE 1.73 pp | built-up share from the model's own seg map MAE 2.16 pp (RMSE 2.90 pp)
+
+=== TEST  (checkpoint epoch 2) ===
+Segmentation : mIoU 0.3799 | overall acc 0.7671 | mean F1 0.5073
+Per-class IoU: Water 0.703, Trees 0.117, Shrubland 0.221, Grassland 0.341, Cropland 0.777, Built-up 0.369, Bare/Sparse 0.131
+Regression   : MAE 1.12 pp | RMSE 1.49 pp | R2 0.813 | n=1,500 patches
+  context     : mean target 1.86% -> relative MAE 60% of the mean
+  baselines   : best constant MAE 1.26 pp | built-up share from the model's own seg map MAE 2.17 pp (RMSE 2.94 pp)

@@ -1,0 +1,9 @@
+seed: 2027
+checkpoint: models/v2/unet_r50_9ch_v2_s42_best.pth
+cache_dir: /content/lulc_seg_cache_v2_pune
+drive_cache_dir: /content/drive/MyDrive/Flood_LULC_TS/data/cache/seg_cache_v2
+fit_split: val
+test_split: test
+n_patches: 600
+px_per_patch: 2048
+ece_bins: 15

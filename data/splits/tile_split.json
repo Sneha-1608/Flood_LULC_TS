@@ -1,0 +1,17 @@
+{
+  "train_tiles": [
+    "43QCA",
+    "43QCB",
+    "43QCV",
+    "43QDA",
+    "43QDB"
+  ],
+  "val_tiles": [
+    "43QDV"
+  ],
+  "test_tiles": [
+    "43QEA",
+    "43QEV"
+  ],
+  "strategy": "tile-level split to reduce spatial leakage"
+}

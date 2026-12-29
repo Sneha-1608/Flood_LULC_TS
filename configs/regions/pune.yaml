@@ -1,0 +1,35 @@
+region: pune
+display_name: Pune district, Maharashtra, India
+layout: legacy
+aoi:
+  type: geojson
+  value: data/boundaries/pune_district.geojson
+imagery:
+  year: 2025
+  n_dates: 6
+  max_cloud: 2.0
+split:
+  mode: tiles
+flood:
+  events:
+  - date: '2024-07-25'
+    name: Pune flood, Khadakwasla release
+    reported_sites:
+    - Ekta Nagar
+    - Vitthal Nagar
+    - Pulachi Wadi
+    - Nimbaj Nagar
+    - Deccan Gymkhana
+    - Baner
+    - Bavdhan
+    - Shivne
+  rainfall_source: imd
+  hsg: C
+  centre_lonlat:
+  - 73.8567
+  - 18.5204
+  zoom_lonlat:
+  - 73.74
+  - 18.42
+  - 74.02
+  - 18.64

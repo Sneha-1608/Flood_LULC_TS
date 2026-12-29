@@ -1,0 +1,395 @@
+FLOOD / LULC SEGMENTATION PROJECT SENTINEL-2 DATA ACQUISITION AND
+PREPROCESSING HANDOFF
+=====================================================
+
+PURPOSE
+
+This document explains the work completed in the Sentinel-2 data
+acquisition and preprocessing stage so the next team members can
+continue with ground-truth masks, image-mask pairing, dataset splitting,
+model training, LULC segmentation, and the later flood/runoff component.
+
+STATUS: PREPROCESSING COMPLETE
+
+1. STUDY AREA
+
+Study area: - Pune District, Maharashtra, India.
+
+Final administrative boundary: - data/boundaries/pune_district.geojson
+
+Sentinel-2 working CRS: - EPSG:32643
+
+Final spatial resolution: - 10 m
+
+2. SATELLITE DATA SOURCE
+
+Source: - Sentinel-2 Level-2A surface reflectance imagery. - Discovered
+through the Microsoft Planetary Computer STAC catalog.
+
+Scene selection considered: - cloud cover - spatial coverage of Pune
+District - seasonal representation - usable tile coverage
+
+3. SELECTED TEMPORAL DATA
+
+Six acquisition dates were selected:
+
+-   2025-01-23
+-   2025-02-17
+-   2025-03-14
+-   2025-04-13
+-   2025-11-14
+-   2025-12-14
+
+Eight Sentinel-2 tiles intersecting Pune District were selected for each
+date.
+
+Total: 6 dates x 8 tiles = 48 date-tile scenes.
+
+4. SEASONAL SELECTION NOTE
+
+Clear/usable Sentinel-2 optical candidates were available for winter,
+pre-monsoon and post-monsoon periods.
+
+No sufficiently strong complete-coverage Sentinel-2 optical candidate
+was available during the monsoon under the selected criteria, so cloudy
+optical imagery was not forced into the dataset.
+
+The later flood/monsoon component can use Sentinel-1 SAR/flood data
+where appropriate.
+
+5. RAW DATA
+
+Six bands were downloaded for every selected scene:
+
+-   B02
+-   B03
+-   B04
+-   B08
+-   B11
+-   B12
+
+Raw data location:
+
+data/raw/sentinel2/
+
+Structure:
+
+data/raw/sentinel2/ 2025-01-23/ 43QCA/ 43QCB/ 43QCV/ 43QDA/ 43QDB/
+43QDV/ 43QEA/ 43QEV/ 2025-02-17/ … 2025-03-14/ … 2025-04-13/ …
+2025-11-14/ … 2025-12-14/ …
+
+There are 48 date-tile combinations.
+
+6. ORIGINAL BAND RESOLUTIONS
+
+B02: 10 m, 10980 x 10980, EPSG:32643, uint16 B03: 10 m, 10980 x 10980,
+EPSG:32643, uint16 B04: 10 m, 10980 x 10980, EPSG:32643, uint16 B08: 10
+m, 10980 x 10980, EPSG:32643, uint16 B11: 20 m, 5490 x 5490, EPSG:32643,
+uint16 B12: 20 m, 5490 x 5490, EPSG:32643, uint16
+
+7. BAND ALIGNMENT
+
+B11 and B12 originally have 20 m resolution.
+
+They were aligned to the 10 m grid using bilinear resampling.
+
+Final working grid: - 10 m - EPSG:32643 - 10980 x 10980 for a complete
+tile
+
+8. REFLECTANCE CONVERSION
+
+Sentinel-2 digital-number values were converted to reflectance:
+
+Reflectance = DN / 10000
+
+9. FINAL NINE-CHANNEL INPUT
+
+Each patch contains nine channels in this exact order:
+
+1.  B02 - Blue
+
+2.  B03 - Green
+
+3.  B04 - Red
+
+4.  B08 - NIR
+
+5.  B11 - SWIR-1
+
+6.  B12 - SWIR-2
+
+7.  NDVI
+
+8.  NDWI
+
+9.  NDBI
+
+10. SPECTRAL INDICES
+
+    NDVI: (B08 - B04) / (B08 + B04)
+
+NDWI: (B03 - B08) / (B03 + B08)
+
+NDBI: (B11 - B08) / (B11 + B08)
+
+A small epsilon was used in the implementation to avoid division by
+zero.
+
+Interpretation: - NDVI provides vegetation information. - NDWI provides
+water/moisture information. - NDBI provides built-up/urban information.
+
+11. MEMORY-SAFE PROCESSING
+
+A complete Sentinel-2 tile is very large. An earlier attempt to load a
+full multi-band tile into RAM caused a Colab RAM crash.
+
+The final pipeline therefore uses window-based processing: - read only a
+small 256 x 256 window - resample B11/B12 on the fly - convert to
+reflectance - calculate indices - create the 9-channel patch - save the
+patch - release/reuse memory for the next window
+
+Do not revert to loading complete 10980 x 10980 tiles into RAM.
+
+12. PATCH GENERATION
+
+Final patch size: - 256 x 256 pixels
+
+At 10 m resolution: - approximately 2.56 km x 2.56 km per patch
+
+Each patch: - shape = (9, 256, 256) - dtype = float32
+
+Channel order: B02, B03, B04, B08, B11, B12, NDVI, NDWI, NDBI
+
+13. NODATA FILTERING
+
+Some Sentinel-2 tile footprints contain areas outside the valid image
+footprint.
+
+A 90% valid-pixel threshold was used.
+
+Rule: - valid_fraction >= 0.90 -> keep - valid_fraction < 0.90 -> reject
+
+B02 was used as the primary valid-pixel indicator.
+
+A complete 10980 x 10980 tile has: 42 x 42 = 1764 possible complete 256
+x 256 windows.
+
+Some tiles have fewer retained patches because they contain more
+NoData/outside-footprint area. This was observed consistently for tiles
+such as 43QCB, 43QEA and 43QEV across multiple dates and was treated as
+expected footprint filtering, not failed processing.
+
+14. FINAL PATCH DATASET
+
+Approximately 77,293 usable patches were produced.
+
+Source: - 48 date-tile scenes - 6 dates - 8 tiles per date
+
+Patch location:
+
+data/patches/
+
+Structure:
+
+data/patches/ 2025-01-23/ 43QCA/ 43QCB/ … 2025-02-17/ … 2025-03-14/ …
+2025-04-13/ … 2025-11-14/ … 2025-12-14/ …
+
+15. PATCH METADATA
+
+Final metadata file:
+
+data/patches/patch_metadata.csv
+
+It records: - patch filename - acquisition date - Sentinel-2 tile - row
+position - column position - patch height - patch width - number of
+channels - relative patch path
+
+This allows each patch to be traced back to its source date and tile.
+
+The metadata should be used for scene-aware dataset splitting to reduce
+spatial leakage.
+
+16. NORMALIZATION
+
+The six spectral bands in the saved patches are already converted to
+reflectance, and the indices are already calculated.
+
+The patch files were NOT overwritten with standardized values.
+
+Instead, dataset-level statistics were saved separately so the
+downstream training pipeline can apply consistent normalization.
+
+File:
+
+data/patches/normalization_stats.csv
+
+Statistics were estimated using 20 sampled patches from each of the 48
+date-tile scenes:
+
+48 x 20 = 960 sampled patches.
+
+17. NORMALIZATION STATISTICS
+
+Channel Mean Std
+
+B02 0.156368 0.025663 B03 0.180042 0.028018 B04 0.196716 0.046664 B08
+0.321859 0.069930 B11 0.314872 0.070973 B12 0.249856 0.057855 NDVI
+0.235054 0.138550 NDWI -0.270899 0.115100 NDBI -0.010976 0.103867
+
+Recommended downstream standardization:
+
+normalized = (patch - mean) / std
+
+The training pipeline should use the saved normalization_stats.csv
+rather than independently calculating new statistics.
+
+18. VALIDATION / QUALITY CHECKS PERFORMED
+
+The following checks were performed during the pipeline:
+
+-   Sentinel-2 assets successfully accessed.
+-   Required six bands verified.
+-   Band dimensions/resolutions verified.
+-   B11/B12 20 m to 10 m alignment tested.
+-   Nine-channel stack generation tested.
+-   RGB/NDVI/NDWI visualization inspected.
+-   256 x 256 patch generation tested.
+-   Test tile: 1764 possible patches; 1762 passed the 90% valid-pixel
+    threshold.
+-   A corrupted B12 file was encountered for 2025-01-23 / 43QDV,
+    individually redownloaded and validated.
+-   All 48 date-tile combinations were checked for patch coverage.
+-   Lower patch counts for 43QCB, 43QEA and 43QEV were confirmed to be
+    consistent with valid-data footprint filtering.
+-   A lightweight sample QC can be run before training rather than
+    loading all patches at once.
+
+19. WHAT IS NOT PART OF THIS HANDOFF
+
+The following are downstream tasks:
+
+-   LULC ground-truth mask creation
+-   Flood ground-truth mask creation
+-   Image-mask pairing
+-   Class encoding
+-   Train/validation/test split implementation
+-   Data augmentation
+-   U-Net/ResNet implementation
+-   Model training
+-   Loss functions
+-   Prediction
+-   mIoU/F1/accuracy evaluation
+-   Confusion matrix
+-   Flood/runoff prediction branch
+-   HEC-HMS integration
+-   Deployment
+
+20. EXPECTED DOWNSTREAM WORKFLOW
+
+9-channel Sentinel-2 patches | v LULC / flood ground-truth masks | v
+Image-mask pairing | v Scene-aware train/validation/test split | v
+Optional augmentation | v Segmentation model | v Training | v LULC
+prediction/evaluation | +———————-+ | | v v LULC analysis Flood/runoff
+branch
+
+21. IMPORTANT SPLITTING NOTE
+
+Do not randomly split neighboring patches without considering their
+source scene.
+
+Patches from the same Sentinel-2 date/tile are spatially correlated.
+
+A safer downstream approach is to split at the
+scene/tile/geographic-group level so nearby patches from the same source
+scene do not appear in both training and validation/test sets.
+
+The patch_metadata.csv file provides the date and tile information
+needed for this.
+
+22. RECOMMENDED FILES FOR TEAMMATES
+
+Primary files:
+
+1.  data/patches/
+    -   actual 9-channel .npy patches
+
+2.  data/patches/patch_metadata.csv
+    -   patch-to-scene information
+
+3.  data/patches/normalization_stats.csv
+    -   normalization parameters
+
+4.  data/boundaries/pune_district.geojson
+    -   Pune District boundary
+
+5.  data/raw/sentinel2/
+    -   original downloaded Sentinel-2 bands
+
+6.  HOW TO LOAD A PATCH
+
+    Example:
+
+import numpy as np
+
+patch = np.load(“path/to/patch.npy”)
+
+print(patch.shape)
+
+Expected: (9, 256, 256)
+
+Channel mapping:
+
+patch[0] = B02 patch[1] = B03 patch[2] = B04 patch[3] = B08 patch[4] =
+B11 patch[5] = B12 patch[6] = NDVI patch[7] = NDWI patch[8] = NDBI
+
+24. NORMALIZATION DURING TRAINING
+
+Conceptually:
+
+for channel in range(9): patch[channel] = (patch[channel] -
+mean[channel]) / std[channel]
+
+Use the values in normalization_stats.csv.
+
+Use the SAME statistics for training, validation, testing and later
+inference.
+
+25. FINAL CONTRIBUTION STATEMENT
+
+“Developed a memory-efficient Sentinel-2 data acquisition and
+preprocessing pipeline for Pune District, including seasonal scene
+selection, multi-band alignment, reflectance conversion, NDVI/NDWI/NDBI
+generation, NoData filtering, and 256 x 256 nine-channel patch
+generation. The pipeline produced approximately 77,293 usable patches
+from 48 Sentinel-2 date-tile scenes and generated accompanying patch
+metadata and dataset-level normalization statistics for downstream
+LULC/flood segmentation.”
+
+26. CURRENT STATUS
+
+PREPROCESSING: COMPLETE
+
+Completed: - Pune District AOI - Sentinel-2 scene selection - 48 scene
+downloads - six-band preparation - B11/B12 alignment - reflectance
+conversion - NDVI/NDWI/NDBI calculation - nine-channel representation -
+256 x 256 patch generation - NoData filtering - patch metadata -
+normalization statistics - preprocessing validation
+
+Ready for: - ground-truth masks - image-mask pairing - scene-aware
+splitting - augmentation - segmentation model - training/evaluation -
+downstream LULC and flood/runoff work
+
+27. SHORT MESSAGE TO SEND TO TEAMMATES
+
+“I completed the Sentinel-2 preprocessing pipeline for Pune District. We
+have 48 date-tile scenes across six selected dates. Each scene was
+processed into 10 m aligned six-band data plus NDVI, NDWI and NDBI,
+giving a 9-channel input. The data was converted to reflectance,
+processed in memory-safe 256 x 256 windows, and patches with less than
+90% valid pixels were removed. We have approximately 77,293 usable
+9-channel patches. patch_metadata.csv maps every patch to its
+date/tile/source position, and normalization_stats.csv contains the
+dataset-level mean/std values for all nine channels. Raw Sentinel-2 data
+is preserved under data/raw/sentinel2/. The next stage is to obtain/pair
+the LULC/flood masks and continue with scene-aware splitting,
+augmentation, model training and evaluation.”

@@ -1,0 +1,35 @@
+LULC U-Net (ResNet-50, 9-ch) - segmentation metrics
+Generated: 2026-10-05 18:11:36
+Checkpoint: /content/drive/MyDrive/Flood_LULC_TS/models/seg_unet_best.pth
+
+Split: VAL
+----------
+Patches          : 1500
+Overall accuracy : 0.6977
+mIoU             : 0.4192
+Mean F1          : 0.5660
+
+Class            IoU    Prec  Recall      F1         Pixels
+Water         0.6202  0.6760  0.8826  0.7656        772,173
+Trees         0.2640  0.4837  0.3676  0.4178      7,188,727
+Shrubland     0.2748  0.3716  0.5135  0.4312      6,491,764
+Grassland     0.5266  0.7319  0.6524  0.6899     26,883,768
+Cropland      0.6710  0.8266  0.7810  0.8031     53,152,390
+Built-up      0.4382  0.4746  0.8512  0.6094      2,639,084
+Bare/Sparse   0.1396  0.1590  0.5337  0.2451      1,176,094
+
+Split: TEST
+-----------
+Patches          : 1500
+Overall accuracy : 0.7671
+mIoU             : 0.3799
+Mean F1          : 0.5073
+
+Class            IoU    Prec  Recall      F1         Pixels
+Water         0.7032  0.7438  0.9280  0.8257      1,460,608
+Trees         0.1169  0.4231  0.1391  0.2094      4,223,900
+Shrubland     0.2211  0.3216  0.4144  0.3621      3,869,499
+Grassland     0.3409  0.5246  0.4933  0.5084     12,515,660
+Cropland      0.7771  0.8844  0.8649  0.8745     73,761,889
+Built-up      0.3686  0.3937  0.8528  0.5387      1,829,315
+Bare/Sparse   0.1313  0.1495  0.5196  0.2322        643,129

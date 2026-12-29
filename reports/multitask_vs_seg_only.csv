@@ -1,0 +1,17 @@
+split,class,IoU_seg_only,IoU_multitask,difference
+val,Water,0.6202,0.6202,0.0
+val,Trees,0.264,0.264,-0.0
+val,Shrubland,0.2748,0.2748,0.0
+val,Grassland,0.5266,0.5266,0.0
+val,Cropland,0.671,0.671,0.0
+val,Built-up,0.4382,0.4382,-0.0
+val,Bare/Sparse,0.1396,0.1396,-0.0
+val,mIoU,0.4192,0.4192,0.0
+test,Water,0.7032,0.7032,0.0
+test,Trees,0.1169,0.1169,-0.0
+test,Shrubland,0.2211,0.2211,-0.0
+test,Grassland,0.3409,0.3409,0.0
+test,Cropland,0.7771,0.7771,0.0
+test,Built-up,0.3686,0.3686,0.0
+test,Bare/Sparse,0.1313,0.1313,0.0
+test,mIoU,0.3799,0.3799,0.0

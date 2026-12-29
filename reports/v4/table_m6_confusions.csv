@@ -1,0 +1,22 @@
+confusion,share_of_LC_variance
+Shrubland <-> Cropland,0.2723826653692657
+Trees <-> Cropland,0.22278850217729174
+Water <-> Shrubland,0.1365068571524132
+Shrubland <-> Built-up,0.08045524603635644
+Trees <-> Built-up,0.0731437851561496
+Shrubland <-> Grassland,0.06546101524455245
+Grassland <-> Cropland,0.0641353690637576
+Water <-> Trees,0.05660288093253895
+Grassland <-> Bare/Sparse,0.046949663025741044
+Trees <-> Bare/Sparse,-0.04164734800108683
+Water <-> Cropland,-0.024120688284657688
+Grassland <-> Built-up,0.022560538298634494
+Water <-> Grassland,-0.022536595420157644
+Shrubland <-> Bare/Sparse,0.01541764621306957
+Trees <-> Grassland,0.014785574505507382
+Cropland <-> Bare/Sparse,0.007264459940299533
+Cropland <-> Built-up,0.005701118865609899
+Water <-> Bare/Sparse,0.0015559504411309212
+Built-up <-> Bare/Sparse,0.0013847796566995774
+Trees <-> Shrubland,0.0009147767065581421
+Water <-> Built-up,0.00029380292035122136

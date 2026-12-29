@@ -1,0 +1,8 @@
+seed: 2027
+checkpoint: models/v2/unet_r50_9ch_v2_s42_best.pth
+raw_s2_dir: /content/drive/MyDrive/Flood_LULC_TS/data/raw/sentinel2
+factor: 3
+max_dates_per_tile: 2
+prototype_tile: 43QEA
+overlap: 64
+batch_size: 16

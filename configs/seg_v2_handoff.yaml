@@ -1,0 +1,18 @@
+seg_checkpoint_v2: /content/drive/MyDrive/Flood_LULC_TS/models/v2/unet_r50_9ch_v2_s42_best.pth
+norm_csv_v2: /content/drive/MyDrive/Flood_LULC_TS/data/splits/v2/normalization_stats_train_v2.csv
+class_weights_json_v2: /content/drive/MyDrive/Flood_LULC_TS/data/splits/v2/training_class_weights_v2.json
+drive_cache_dir_v2: /content/drive/MyDrive/Flood_LULC_TS/data/cache/seg_cache_v2
+boa_offset: 0.1
+fused_test_maps:
+  43QEA: /content/drive/MyDrive/Flood_LULC_TS/predictions/v2/lulc_v2_fused_43QEA.tif
+  43QEV: /content/drive/MyDrive/Flood_LULC_TS/predictions/v2/lulc_v2_fused_43QEV.tif
+notes_for_LULC3:
+- Set CFG['init_from_seg'] = seg_checkpoint_v2, norm_csv = norm_csv_v2, class_weights_json
+  = class_weights_json_v2, drive_cache_dir = drive_cache_dir_v2 and local_cache_dir
+  = '/content/lulc_seg_cache_v2'.
+- 'In src/inference/predict_multi_task.py _infer_region(): add  data = harmonize_9ch(data,
+  0 if stack tag offset_removed==''true'' else ck[''preprocessing''][''boa_offset''])  (from
+  src.common.preprocessing import harmonize_9ch) before normalising.'
+- Report regression results on the full test set (evaluate_full_patch_set) and do
+  not claim a multi-task gain unless the paired bootstrap shows one.
+region: pune

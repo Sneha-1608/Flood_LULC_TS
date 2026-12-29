@@ -1,0 +1,60 @@
+{
+  "calibration": "2017->2020",
+  "validation": "2020->2025",
+  "n_new_observed": 766441,
+  "candidates_within_m": 5000.0,
+  "model": {
+    "fom": 0.3222684385680102,
+    "hits": 373600,
+    "misses": 392841,
+    "false_alarms": 392841,
+    "producers_acc": 0.48744782703430534,
+    "users_acc": 0.48744782703430534
+  },
+  "null_random": {
+    "fom": 0.02845338359030992,
+    "hits": 42409,
+    "misses": 724032,
+    "false_alarms": 724032,
+    "producers_acc": 0.05533237392049747,
+    "users_acc": 0.05533237392049747
+  },
+  "null_nearest_to_built": {
+    "fom": 0.29244028643288533,
+    "hits": 346845,
+    "misses": 419596,
+    "false_alarms": 419596,
+    "producers_acc": 0.4525397258236446,
+    "users_acc": 0.4525397258236446
+  },
+  "potential_model": {
+    "auc_holdout": 0.9368088011766154,
+    "n_train": 320000,
+    "n_pos": 100000,
+    "drivers": [
+      "elevation",
+      "slope",
+      "hand",
+      "dist_river",
+      "dist_road",
+      "dist_centre",
+      "dist_built",
+      "dens_90m",
+      "dens_450m",
+      "dens_1500m"
+    ],
+    "importance_auc_drop": {
+      "elevation": 0.02099360731641914,
+      "slope": 0.014197483185744597,
+      "hand": 0.011301286613610906,
+      "dist_river": 0.006077792472471699,
+      "dist_road": 0.013125836226363985,
+      "dist_centre": 0.02309845683349815,
+      "dist_built": 0.24959644156408511,
+      "dens_90m": 0.004013334164869653,
+      "dens_450m": 0.0026266074788596216,
+      "dens_1500m": 0.013302483772414109
+    }
+  },
+  "share_new_within_5km": 1.0
+}

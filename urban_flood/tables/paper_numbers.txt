@@ -1,0 +1,18 @@
+STUDY AREA  Pune district, Maharashtra, India: 15,644 km2
+LAND COVER  U-Net v2 test (unseen tiles): OA 77.9%, mIoU 39.8% [38.2, 41.0]
+BUILT-UP    1,309 km2 (2017) -> 2,599 km2 (2026), +143.3 km2/yr
+LATEST YRS  U-Net 2026-2026, cross-calibrated on 2025: F1 0.75, IoU 0.60 vs published map
+HINDCAST A_published: 2020->2025 FoM 0.322 (random 0.028, nearest 0.292), AUC 0.937
+HINDCAST B_latest: 2023->2026 FoM 0.190 (random 0.015, nearest 0.142), AUC 0.930
+SCENARIO BAU: +1342.1 km2 to 2035, 137.1 km2 (10.2%) on flood-prone land
+SCENARIO FS: +1342.1 km2 to 2035, 0.0 km2 (0.0%) on flood-prone land
+SCENARIO BAU_hi: +2742.5 km2 to 2035, 303.0 km2 (11.0%) on flood-prone land
+RUNOFF 100-yr: 2017 1715.9 -> 2026 1722.3 (+0.4%) -> 2035 BAU 1752.6 (+1.8% vs 2026), FS 1753.0, FS+green 1723.3 Mm3
+RAIN        IMD 0.25 deg gridded rainfall: 1-day maxima trend +0.9 mm/decade, p=0.625 (1981-2025)
+FLOOD 20 Aug 2025: S1 2025-08-30, 161.7 km2, 51% on high/very-high hazard (x3.8)
+FLOOD 8 Jul 2026: S1 2026-07-15, 46.8 km2, 63% on high/very-high hazard (x4.7)
+FLOOD 31 Jul 2026: S1 2026-08-08, 67.5 km2, 64% on high/very-high hazard (x4.7)
+EXPOSURE    built-up in observed flood extent 2024-2026: 2.14 km2 (2017) -> 7.01 km2 (2026) -> 2035 BAU 13.96 / FS 13.26
+
+ABSTRACT DRAFT
+Rapid urban growth is increasing flood exposure in Indian cities. We present an open-data workflow that maps land cover with a 9-channel U-Net on Sentinel-2, extends the built-up record to 2026 with our own model, projects construction to 2035, and links it to terrain-based flood hazard and design-storm runoff. In Pune, built-up land grew from 1,309 to 2,599 km² between 2017 and 2026, and 4.87 km² of it was added inside areas that Sentinel-1 observed flooded in 2024–2026. A growth model validated on 2023->2026 (Figure of Merit 0.19) projects 1342 km² of new construction by 2035, 137.1 km² of it on flood-prone land, raising 100-year storm runoff by 1.8%. Flood-sensitive siting removes the new exposure, and low-impact design avoids 97% of the extra runoff. The workflow runs for any region from one configuration file.

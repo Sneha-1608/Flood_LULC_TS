@@ -1,0 +1,61 @@
+region: pune
+display_name: Pune district, Maharashtra, India
+city: Pune
+boundary: /content/drive/MyDrive/Flood_LULC_TS/data/boundaries/aoi.geojson
+res: 30.0
+crs: EPSG:32643
+target_year: 2026
+proj_end: 2035
+stream_area_km2: 5.0
+hand_limit_m: 5.0
+river_buffer_m: 100.0
+max_slope_deg: 25.0
+hsg: C
+lambda_ia: 0.2
+green_cn: 83
+return_periods:
+- 2
+- 10
+- 25
+- 50
+- 100
+rainfall_source: imd
+fallback_storms_mm: null
+events:
+- date: '2024-07-25'
+  name: 25 Jul 2024
+  detail: Khadakwasla release, >200 mm in 24 h
+  pre_window:
+  - '2024-04-01'
+  - '2024-05-31'
+- date: '2025-08-20'
+  name: 20 Aug 2025
+  detail: ~85,000 cusecs into Mula-Mutha, ~1,500 relocated
+  pre_window:
+  - '2025-04-01'
+  - '2025-05-31'
+- date: '2026-07-08'
+  name: 8 Jul 2026
+  detail: Khadakwasla 100 %, water in homes in Shivane/Ektanagari
+  pre_window:
+  - '2026-04-01'
+  - '2026-05-31'
+- date: '2026-07-31'
+  name: 31 Jul 2026
+  detail: Mutha overflow, Bhide bridge submerged
+  pre_window:
+  - '2026-04-01'
+  - '2026-05-31'
+centre_lonlat:
+- 73.8567
+- 18.5204
+zoom_lonlat:
+- 73.74
+- 18.42
+- 74.02
+- 18.64
+hydrobasins_region: as
+hydrobasins_level: 12
+unet_ckpt: /content/drive/MyDrive/Flood_LULC_TS/models/v2/unet_r50_9ch_v2_s42_best.pth
+seed: 42
+hydro_yaml: /content/drive/MyDrive/Flood_LULC_TS/configs/lulc_to_hydro_params.yaml
